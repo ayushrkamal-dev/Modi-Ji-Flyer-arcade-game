@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modi Ji Flyer - Ayush Raj</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-container">
+      <canvas id="gameCanvas" width="360" height="640"></canvas>
+
+      <!-- Top HUD Bar (Logged-in player & Switch button) -->
+      <div id="top-bar" class="hidden">
+        <span id="player-badge">Player: Guest</span>
+        <button id="switch-user-btn" type="button">Switch</button>
+      </div>
+
+      <!-- Authentic Name + Phone Number Login Screen -->
+      <div id="login-screen">
+        <div class="login-card">
+          <h2>MODI JI FLYER</h2>
+          <p class="subtitle">Name aur Phone No. daal kar login karo</p>
+
+          <form id="login-form">
+            <div class="input-group">
+              <label for="player-name">Full Name</label>
+              <input
+                type="text"
+                id="player-name"
+                placeholder="e.g. Ayush Raj"
+                minlength="2"
+                maxlength="30"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="player-phone">Phone Number (10 digits)</label>
+              <input
+                type="tel"
+                id="player-phone"
+                placeholder="e.g. 9876543210"
+                pattern="[6-9][0-9]{9}"
+                maxlength="10"
+                inputmode="numeric"
+                required
+              />
+            </div>
+
+            <p id="login-status" class="status-msg"></p>
+            <button type="submit" id="login-btn">Start Game</button>
+          </form>
+
+          <div class="leaderboard-box">
+            <div class="leaderboard-title">TOP SCORES</div>
+            <ol id="leaderboard-list">
+              <li>Loading scores...</li>
+            </ol>
+          </div>
+
+          <div class="dev-credit">Built by Ayush Raj</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Firebase SDK (ES Modules) -->
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
